@@ -1,0 +1,28 @@
+services:
+  ntfy:
+    image: binwiederhier/ntfy:v2.38.3
+    container_name: ntfy
+    command: ["serve"]
+    restart: always
+    environment:
+      NTFY_BASE_URL: http://localhost:8090
+      NTFY_AUTH_FILE: /var/lib/ntfy/user.db
+      NTFY_AUTH_DEFAULT_ACCESS: deny-all
+    ports:
+      - "127.0.0.1:8090:80"
+    volumes:
+      - ntfy_data:/var/lib/ntfy
+    networks:
+      shared:
+        aliases:
+          - ntfy
+
+volumes:
+  ntfy_data:
+    external: true
+    name: compose_notification_ntfy
+
+networks:
+  shared:
+    external: true
+    name: my_shared_network
