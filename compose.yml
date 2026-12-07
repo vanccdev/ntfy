@@ -4,10 +4,13 @@ services:
     container_name: ntfy
     command: ["serve"]
     restart: always
+    env_file:
+      - .env
     environment:
       NTFY_BASE_URL: http://localhost:8090
       NTFY_AUTH_FILE: /var/lib/ntfy/user.db
       NTFY_AUTH_DEFAULT_ACCESS: deny-all
+      NTFY_ENABLE_LOGIN: "true"
     ports:
       - "127.0.0.1:8090:80"
     volumes:
