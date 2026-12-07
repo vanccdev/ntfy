@@ -29,6 +29,8 @@ docker compose exec ntfy ntfy user hash
 
 Escribe la contraseña cuando ntfy la solicite. Copia el hash bcrypt que imprime. No copies la contraseña en el archivo ni compartas el hash: permite validar la contraseña.
 
+**Importante:** el hash se guarda en `.env`; no se escribe en el campo de contraseña de ntfy. Para iniciar sesión en la web, usa el usuario (`admin`) y la contraseña original que escribiste al generar ese hash. El hash no permite recuperar la contraseña.
+
 También puedes generar el hash en tu computadora local y copiarlo al servidor de despliegue. El hash bcrypt no depende de la máquina donde se generó. En el `.env` del servidor, configura el mismo usuario, el hash completo y el rol; conserva las comillas simples:
 
 ```dotenv
@@ -57,6 +59,8 @@ docker compose ps
 ```
 
 Luego inicia sesión en la web con el nombre de usuario y la contraseña que usaste para generar el hash. ntfy crea o actualiza los usuarios declarados en `NTFY_AUTH_USERS` al arrancar. Si quitas de esta lista un usuario provisionado, ntfy lo elimina de su base de autenticación en el siguiente inicio.
+
+Si olvidaste la contraseña, ejecuta otra vez `docker compose exec ntfy ntfy user hash`, escribe una contraseña nueva, reemplaza el hash de `.env` y recrea el servicio. Después inicia sesión con esa nueva contraseña, no con el hash.
 
 ## Topics y mensajes
 
