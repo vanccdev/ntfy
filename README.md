@@ -1,6 +1,6 @@
 # ntfy con Docker Compose
 
-Este proyecto ejecuta un servidor ntfy privado para aprender y probar notificaciones.
+Este proyecto ejecuta un servidor ntfy con autenticación para administrar y publicar. Los clientes anónimos pueden leer cualquier topic, pero no publicar.
 
 ## Iniciar y abrir ntfy
 
@@ -71,6 +71,20 @@ curl -u admin -d "Hola desde mi computadora" http://localhost:8090/prueba-ntfy-2
 ```
 
 `curl` solicita la contraseña. Mantén ntfy limitado a `localhost` mientras aprendes; para exponerlo a otros dispositivos se necesita configurar la red y HTTPS.
+
+### Acceso de clientes sin usuario ni contraseña
+
+El servidor está configurado con `NTFY_AUTH_DEFAULT_ACCESS: read-only`. Esto permite que cualquier cliente, incluida la app Android, se suscriba sin iniciar sesión a cualquier topic, también a los que se creen en el futuro. Los clientes anónimos no pueden publicar. No hace falta ejecutar `ntfy access` para cada topic.
+
+Comparte con cada cliente la dirección del servidor (`https://ntfy.maplenet.com.bo`) y el nombre exacto del topic. Como la lectura anónima aplica a todos los topics, usa nombres difíciles de adivinar si sus mensajes no deben ser visibles para terceros que descubran el nombre.
+
+Para aplicar el cambio en el servidor una vez, actualiza el `compose.yml` desplegado y recrea el servicio:
+
+```sh
+docker compose up -d --force-recreate
+```
+
+Después, los topics nuevos heredan automáticamente el acceso de solo lectura para anónimos; no hace falta volver a desplegar por cada topic.
 
 ## Datos persistentes
 
